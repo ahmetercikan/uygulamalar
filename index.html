@@ -11,131 +11,89 @@
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#2b2340">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 <style>
   :root {
-    --bg: #f6f4f9; --card: #ffffff; --text: #1d1828; --muted: #6d6680;
-    --line: #e7e3ef; --chip: #ece8f4; --hero-a: #2b2340; --hero-b: #14111f;
-    --orange: #ff8a3d; --teal: #16a6c4; --green: #3ddc84; --pink: #ff5d73;
-    --badge-bg: #1d1828; --badge-text: #ffffff; --off-bg: #ece8f4; --off-text: #a39cb3;
-    --shadow: 0 1px 2px rgba(29,24,40,.05), 0 8px 24px rgba(29,24,40,.07);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #100e17; --card: #1a1724; --text: #f1eef8; --muted: #a39cb3;
-      --line: #2a2538; --chip: #241f31; --badge-bg: #f1eef8; --badge-text: #1d1828;
-      --off-bg: #221e2e; --off-text: #5f5872;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
-    }
+    --bg: #ffffff; --text: #111111; --muted: #6b6b6b; --line: #e8e8e8; --soft: #f5f5f5;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text);
-         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
          -webkit-font-smoothing: antialiased; }
-  a { color: inherit; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
 
-  /* Üst bölüm */
-  .hero { background: linear-gradient(140deg, var(--hero-a), var(--hero-b)); color: #fff;
-          position: relative; overflow: hidden; }
-  .hero::before, .hero::after { content: ""; position: absolute; border-radius: 40%; opacity: .16; }
-  .hero::before { width: 320px; height: 320px; background: var(--orange); top: -150px; right: -90px; transform: rotate(18deg); }
-  .hero::after { width: 260px; height: 260px; background: var(--teal); bottom: -170px; left: -80px; transform: rotate(-12deg); }
-  .hero-in { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 48px 16px 88px; text-align: center; }
-  .logo { width: 76px; height: 76px; display: block; margin: 0 auto 18px; filter: drop-shadow(0 10px 24px rgba(0,0,0,.4)); }
-  h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.025em; }
-  .hero p { margin: 0 auto; max-width: 440px; color: rgba(255,255,255,.72); }
-  .stats { display: flex; justify-content: center; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
-  .stat { background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.14); border-radius: 999px;
-          padding: 6px 14px; font-size: .85rem; color: rgba(255,255,255,.88); }
-  .stat b { color: #fff; }
+  header { border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 12px; height: 64px; }
+  .bar img { width: 32px; height: 32px; }
+  .bar span { font-weight: 600; font-size: .98rem; }
 
-  main { max-width: 980px; margin: -56px auto 0; padding: 0 16px 56px; position: relative; z-index: 2; }
-  h2.sec { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted);
-           margin: 40px 0 14px; font-weight: 700; }
+  .intro { padding: 56px 0 32px; }
+  h1 { font-size: clamp(1.8rem, 4.5vw, 2.4rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 12px; font-weight: 700; }
+  .intro p { margin: 0; color: var(--muted); max-width: 560px; font-size: 1.05rem; }
 
-  h2.sec.first { margin-top: 0; color: rgba(255,255,255,.7); }
+  nav.tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  .tab { background: none; border: 0; padding: 12px 0; margin-bottom: -1px; font: inherit; font-size: .95rem;
+         color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .tab:hover { color: var(--text); }
+  .tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--text); font-weight: 600; }
 
-  /* Yeni çıkanlar */
-  .featured { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-  .feat { background: var(--card); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow);
-          padding: 20px; display: flex; gap: 18px; align-items: center; position: relative; overflow: hidden; }
-  .feat::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px;
-                  background: linear-gradient(90deg, var(--orange), var(--pink), var(--teal)); }
-  .feat img { width: 92px; height: 92px; border-radius: 22px; flex: none; box-shadow: 0 6px 18px rgba(0,0,0,.16); }
-  .feat .body { min-width: 0; flex: 1; }
-  .feat h3 { font-size: 1.2rem; margin: 4px 0 2px; }
-  .feat p { font-size: .9rem; color: var(--muted); margin: 0 0 12px; }
+  ul.apps { list-style: none; margin: 0; padding: 0; }
+  .app { display: grid; grid-template-columns: 72px 1fr auto; gap: 20px; align-items: center;
+         padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .app img { width: 72px; height: 72px; border-radius: 16px; border: 1px solid rgba(0,0,0,.06); }
+  .app h2 { font-size: 1.08rem; margin: 0; font-weight: 600; }
+  .meta { font-size: .84rem; color: var(--muted); margin: 2px 0 6px; }
+  .meta .new { color: #0a7d3b; font-weight: 500; }
+  .app p { margin: 0; font-size: .95rem; color: #3a3a3a; }
 
-  /* Filtre */
-  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-  .chip { border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 999px;
-          padding: 7px 14px; font: inherit; font-size: .88rem; cursor: pointer; transition: background .15s, color .15s; }
-  .chip:hover { background: var(--chip); }
-  .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .chip span { opacity: .6; margin-left: 4px; }
+  .stores { display: flex; gap: 8px; }
+  .store { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; border-radius: 8px;
+           background: #000; color: #fff; text-decoration: none; font-size: .86rem; font-weight: 500; white-space: nowrap; }
+  .store { width: 132px; justify-content: center; }
+  .store svg { width: 17px; height: 17px; flex: none; }
+  a.store:hover { background: #2a2a2a; }
+  a.store:focus-visible { outline: 2px solid #0a66d9; outline-offset: 2px; }
+  .store.off { background: var(--soft); color: #9a9a9a; cursor: default; }
 
-  /* Uygulama kartları */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px;
-          display: flex; flex-direction: column; gap: 14px; transition: transform .15s, box-shadow .15s; }
-  .card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-  .top { display: flex; gap: 14px; align-items: center; }
-  .top img { width: 64px; height: 64px; border-radius: 16px; flex: none; box-shadow: 0 3px 10px rgba(0,0,0,.12); }
-  .card h3 { font-size: 1.05rem; margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .card p { font-size: .9rem; color: var(--muted); margin: 0; flex: 1; }
-  .cat { font-size: .78rem; color: var(--muted); }
-  .new { font-size: .66rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
-         background: var(--pink); color: #fff; border-radius: 6px; padding: 2px 6px; }
+  footer { padding: 40px 0 48px; color: var(--muted); font-size: .85rem; }
 
-  /* Mağaza düğmeleri */
-  .stores { display: flex; gap: 8px; flex-wrap: wrap; }
-  .badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 10px; border-radius: 12px;
-           background: var(--badge-bg); color: var(--badge-text); text-decoration: none; line-height: 1.1;
-           transition: transform .12s, opacity .12s; min-width: 132px; }
-  .badge svg { width: 22px; height: 22px; flex: none; }
-  .badge small { display: block; font-size: .62rem; opacity: .75; }
-  .badge strong { display: block; font-size: .9rem; font-weight: 600; }
-  a.badge:hover, a.badge:focus-visible { transform: translateY(-1px); opacity: .9; outline: none; }
-  a.badge:focus-visible { box-shadow: 0 0 0 3px var(--teal); }
-  .badge.off { background: var(--off-bg); color: var(--off-text); cursor: default; }
-
-  footer { text-align: center; color: var(--muted); font-size: .82rem; margin-top: 48px; }
-  @media (max-width: 420px) {
-    .feat { flex-direction: column; text-align: center; }
-    .feat .stores { justify-content: center; }
-    .badge { flex: 1; }
+  @media (max-width: 680px) {
+    .app { grid-template-columns: 60px 1fr; gap: 14px 16px; align-items: start; }
+    .app img { width: 60px; height: 60px; border-radius: 14px; }
+    .stores { grid-column: 1 / -1; }
+    .store { flex: 1; width: auto; }
+    .intro { padding: 40px 0 24px; }
   }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="hero-in">
-    <img class="logo" src="logo.svg" alt="" width="76" height="76">
-    <h1>Uygulamalarım ve Oyunlarım</h1>
-    <p>Çocuklar için eğitim uygulamaları, arkadaşlarınla oynayacağın oyunlar ve iş araçları.</p>
-    <div class="stats" id="stats"></div>
+<header>
+  <div class="wrap bar">
+    <img src="logo.svg" alt="" width="32" height="32">
+    <span>Ahmet Mesut Erçıkan</span>
   </div>
 </header>
 
-<main>
-  <h2 class="sec first">Yeni çıkanlar</h2>
-  <section class="featured" id="featured"></section>
+<main class="wrap">
+  <section class="intro">
+    <h1>Uygulamalarım ve Oyunlarım</h1>
+    <p>Google Play ve App Store'da yayında olan uygulamalarım. İndirmek için mağaza düğmesine dokunun.</p>
+  </section>
 
-  <h2 class="sec">Tüm uygulamalar</h2>
-  <div class="filters" id="filters" role="group" aria-label="Kategoriye göre filtrele"></div>
-  <section class="grid" id="list"></section>
-
-  <footer>By Ahmet Mesut Erçıkan</footer>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Kategori"></nav>
+  <ul class="apps" id="list"></ul>
 </main>
+
+<footer class="wrap">© <span id="yr"></span> Ahmet Mesut Erçıkan</footer>
 
 <script>
 // Yeni uygulama eklemek veya mağaza bağlantısı girmek için yalnızca bu listeyi düzenle.
 // android / ios: null ise o mağaza düğmesi gri görünür ve "Yakında" yazar.
-// isNew: true olanlar en üstte "Yeni çıkanlar" bölümünde de gösterilir.
+// isNew: true olanların kategorisinin yanında "Yeni" yazar.
 const APPS = [
   { name: "Kodbot", cat: "Eğitim", isNew: true, icon: "icons/kodbot.png",
-    desc: "Robotunu bloklarla kodla, Python öğren! Çocuklar için robotik kodlama oyunu.",
+    desc: "Robotunu bloklarla kodla, Python öğren. Çocuklar için robotik kodlama oyunu.",
     android: "https://play.google.com/store/apps/details?id=com.ahmetercikan.alyabotic", ios: null },
   { name: "Vetora", cat: "İş", isNew: true, icon: "icons/vetora.png",
     desc: "Veteriner kliniğiniz cebinizde: randevu, hasta kartı, aşı takibi ve tahsilat.",
@@ -146,7 +104,7 @@ const APPS = [
     android: "https://play.google.com/store/apps/details?id=com.ahmetercikan.cizio",
     ios: "https://apps.apple.com/tr/app/%C3%A7izio-ad%C4%B1m-ad%C4%B1m-%C3%A7izim-%C3%B6%C4%9Fren/id6830740608" },
   { name: "Sayio", cat: "Eğitim", icon: "icons/sayio.png",
-    desc: "Çarpım tablosu, zihinden işlem, problem çözme: çocuklar için kolay matematik.",
+    desc: "Çarpım tablosu, zihinden işlem ve problem çözme. Çocuklar için kolay matematik.",
     android: "https://play.google.com/store/apps/details?id=com.ahmetercikan.sayio", ios: null },
   { name: "İsim Şehir", cat: "Oyun", icon: "icons/isimo.png",
     desc: "Arkadaşlarınla online kelime oyunu.",
@@ -158,60 +116,35 @@ const APPS = [
     ios: "https://apps.apple.com/tr/app/gas-story-fart-raft-co-op/id6830748718" },
 ];
 
-const ANDROID_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3ddc84" d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#16a6c4" d="M16.8 8.6 13.4 12 3.6 1.8c.1 0 .3-.1.4-.1.2 0 .5.1.7.2l12.1 6.7z"/><path fill="#ff5d73" d="M16.8 15.4 4.7 22.1c-.2.1-.5.2-.7.2-.1 0-.3 0-.4-.1L13.4 12l3.4 3.4z"/><path fill="#ffc83d" d="m20.4 13.4-3.6 2-3.4-3.4 3.4-3.4 3.6 2c.6.3.9.9.9 1.4s-.3 1.1-.9 1.4z"/></svg>';
+const PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.2 2.3c-.3.2-.5.6-.5 1.1v17.2c0 .5.2.9.5 1.1l9.6-9.7-9.6-9.7zm10.7 8.6 2.7-2.7L6.1 1.7c-.4-.2-.8-.3-1.1-.2l9.9 9.4zm0 2.2-9.9 9.4c.3.1.7 0 1.1-.2l11.5-6.5-2.7-2.7zm6.4-2.2-2.4-1.4-3 2.5 3 2.5 2.4-1.4c.9-.5.9-1.7 0-2.2z"/></svg>';
 const APPLE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79a4.43 4.43 0 0 0-3.74 2.27c-1.6 2.77-.41 6.87 1.15 9.12.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.39-3.64zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.05-.52 2.68-1.28z"/></svg>';
 
-function badge(url, kind, appName) {
-  const svg = kind === "android" ? ANDROID_SVG : APPLE_SVG;
+function storeBtn(url, kind, appName) {
+  const svg = kind === "android" ? PLAY_SVG : APPLE_SVG;
   const store = kind === "android" ? "Google Play" : "App Store";
-  if (!url) return `<span class="badge off" aria-label="${appName} ${store}: yakında">${svg}<span><small>Yakında</small><strong>${store}</strong></span></span>`;
-  const pre = kind === "android" ? "Hemen indir" : "İndir";
-  return `<a class="badge" href="${url}" target="_blank" rel="noopener" aria-label="${appName} - ${store}">${svg}<span><small>${pre}</small><strong>${store}</strong></span></a>`;
+  if (!url) return `<span class="store off" aria-label="${appName} ${store}: yakında">${svg}Yakında</span>`;
+  return `<a class="store" href="${url}" target="_blank" rel="noopener" aria-label="${appName} - ${store}">${svg}${store}</a>`;
 }
-const stores = a => `<div class="stores">${badge(a.android, "android", a.name)}${badge(a.ios, "ios", a.name)}</div>`;
 
-// Üst sayaçlar
-const nAndroid = APPS.filter(a => a.android).length, nIos = APPS.filter(a => a.ios).length;
-document.getElementById("stats").innerHTML =
-  `<span class="stat"><b>${APPS.length}</b> uygulama</span>` +
-  `<span class="stat"><b>${nAndroid}</b> Google Play</span>` +
-  `<span class="stat"><b>${nIos}</b> App Store</span>`;
-
-// Yeni çıkanlar
-document.getElementById("featured").innerHTML = APPS.filter(a => a.isNew).map(a => `
-  <article class="feat">
-    <img src="${a.icon}" alt="${a.name} simgesi" width="92" height="92">
-    <div class="body">
-      <span class="new">Yeni</span>
-      <h3>${a.name}</h3>
-      <p>${a.desc}</p>
-      ${stores(a)}
-    </div>
-  </article>`).join("");
-
-// Tüm uygulamalar + kategori filtresi
 const cats = ["Tümü", ...new Set(APPS.map(a => a.cat))];
-const filters = document.getElementById("filters");
+const tabs = document.getElementById("tabs");
 function render(cat) {
-  filters.innerHTML = cats.map(c => {
-    const n = c === "Tümü" ? APPS.length : APPS.filter(a => a.cat === c).length;
-    return `<button class="chip" data-cat="${c}" aria-pressed="${c === cat}">${c}<span>${n}</span></button>`;
-  }).join("");
+  tabs.innerHTML = cats.map(c =>
+    `<button class="tab" role="tab" data-cat="${c}" aria-selected="${c === cat}">${c}</button>`).join("");
   document.getElementById("list").innerHTML = APPS.filter(a => cat === "Tümü" || a.cat === cat).map(a => `
-    <article class="card">
-      <div class="top">
-        <img src="${a.icon}" alt="${a.name} simgesi" width="64" height="64" loading="lazy">
-        <div>
-          <h3>${a.name}${a.isNew ? '<span class="new">Yeni</span>' : ""}</h3>
-          <span class="cat">${a.cat}</span>
-        </div>
+    <li class="app">
+      <img src="${a.icon}" alt="${a.name} simgesi" width="72" height="72" loading="lazy">
+      <div>
+        <h2>${a.name}</h2>
+        <div class="meta">${a.cat}${a.isNew ? ' · <span class="new">Yeni</span>' : ""}</div>
+        <p>${a.desc}</p>
       </div>
-      <p>${a.desc}</p>
-      ${stores(a)}
-    </article>`).join("");
+      <div class="stores">${storeBtn(a.android, "android", a.name)}${storeBtn(a.ios, "ios", a.name)}</div>
+    </li>`).join("");
 }
-filters.addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) render(b.dataset.cat); });
+tabs.addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) render(b.dataset.cat); });
 render("Tümü");
+document.getElementById("yr").textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
