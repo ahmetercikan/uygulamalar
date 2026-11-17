@@ -28,11 +28,9 @@
   .bar img { width: 32px; height: 32px; }
   .bar span { font-weight: 600; font-size: .98rem; }
 
-  .intro { padding: 56px 0 32px; }
-  h1 { font-size: clamp(1.8rem, 4.5vw, 2.4rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 12px; font-weight: 700; }
-  .intro p { margin: 0; color: var(--muted); max-width: 560px; font-size: 1.05rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  nav.tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  nav.tabs { margin-top: 24px; display: flex; gap: 24px; border-bottom: 1px solid var(--line); overflow-x: auto; }
   .tab { background: none; border: 0; padding: 12px 0; margin-bottom: -1px; font: inherit; font-size: .95rem;
          color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
   .tab:hover { color: var(--text); }
@@ -63,7 +61,6 @@
     .app img { width: 60px; height: 60px; border-radius: 14px; }
     .stores { grid-column: 1 / -1; }
     .store { flex: 1; width: auto; }
-    .intro { padding: 40px 0 24px; }
   }
 </style>
 </head>
@@ -76,10 +73,7 @@
 </header>
 
 <main class="wrap">
-  <section class="intro">
-    <h1>Uygulamalarım ve Oyunlarım</h1>
-    <p>Google Play ve App Store'da yayında olan uygulamalarım. İndirmek için mağaza düğmesine dokunun.</p>
-  </section>
+  <h1 class="sr">Uygulamalarım ve Oyunlarım</h1>
 
   <nav class="tabs" id="tabs" role="tablist" aria-label="Kategori"></nav>
   <ul class="apps" id="list"></ul>
@@ -99,7 +93,7 @@ const APPS = [
     desc: "Veteriner kliniğiniz cebinizde: randevu, hasta kartı, aşı takibi ve tahsilat.",
     android: "https://play.google.com/store/apps/details?id=com.anadolucore.vetora",
     ios: "https://apps.apple.com/tr/app/vetora-klinik-y%C3%B6netimi/id6833616497" },
-  { name: "Çizio", cat: "Eğitim", icon: "icons/cizio.png",
+  { name: "Çizio", cat: "Oyun", icon: "icons/cizio.png",
     desc: "Adım adım çizim öğren, 3B adada oyna.",
     android: "https://play.google.com/store/apps/details?id=com.ahmetercikan.cizio",
     ios: "https://apps.apple.com/tr/app/%C3%A7izio-ad%C4%B1m-ad%C4%B1m-%C3%A7izim-%C3%B6%C4%9Fren/id6830740608" },
