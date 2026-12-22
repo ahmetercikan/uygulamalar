@@ -76,7 +76,11 @@ for c,_ in CATS:
 def words(c,l): return [w for w in D[c] if up(w[0])==l]
 def common(ws): return min(ws, key=lambda w:(rank.get(low(w),10**6), ' ' in w, len(w)))
 ILLER = 'İstanbul Ankara İzmir Bursa Antalya Adana Konya Gaziantep Şanlıurfa Kocaeli Mersin Diyarbakır Hatay Manisa Kayseri Samsun Balıkesir Kahramanmaraş Van Aydın Tekirdağ Sakarya Denizli Muğla Eskişehir Mardin Malatya Trabzon Erzurum Ordu Afyonkarahisar Sivas Adıyaman Tokat Zonguldak Elazığ Batman Kütahya Çanakkale Osmaniye Çorum Şırnak Ağrı Giresun Isparta Aksaray Yozgat Edirne Düzce Muş Kastamonu Uşak Kırklareli Niğde Bitlis Rize Amasya Siirt Bolu Nevşehir Yalova Bingöl Kırıkkale Hakkari Kars Burdur Karaman Karabük Kırşehir Erzincan Sinop Bilecik Bartın Iğdır Çankırı Artvin Kilis Gümüşhane Ardahan Tunceli Bayburt Londra Paris Üsküdar Ürgüp Ödemiş Ünye Of Fethiye Finike Foça Lizbon Lefkoşa Pekin Prag Roma Cizre Ceyhan Viyana Venedik Varşova Jakarta Oslo'.split()
+ISIMLER = 'Ayşe Burak Can Çağla Deniz Elif Fatma Gamze Hasan Işıl İbrahim Jale Kemal Leyla Mehmet Nur Osman Özlem Pınar Recep Selin Şule Tuğba Umut Ümit Volkan Yusuf Zeynep'.split()
 def pick(c, ws):
+    if c == 'isim':
+        for x in ISIMLER:
+            if x in ws: return x
     if c == 'sehir':
         for x in ILLER:
             if x in ws: return x
